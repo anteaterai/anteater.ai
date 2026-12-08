@@ -14,7 +14,7 @@ export async function runDebuggerAgents({ issue, code, language }) {
   const baseUrl = process.env.AGENT_SERVICE_URL;
 
   if (!baseUrl) {
-    throw new Error("AGENT_SERVICE_URL is not configured. Copy .env.example to .env and set your agent service URL.");
+    throw new Error("AGENT_SERVICE_URL is not configured. Please try again.") //Copy .env.example to .env and set your agent service URL;
   }
 
   const response = await fetch(`${baseUrl.replace(/\/$/, "")}/debug`, {

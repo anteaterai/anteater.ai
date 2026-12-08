@@ -87,9 +87,67 @@ export default function App() {
 
       <main className="main">
         <section className="hero">
+          <div className="team-image-container">
+            <img
+              src="/team-photo.webp"
+              alt="AI Debugger Project Team"
+              className="team-image"
+            />
+          </div>
           <div className="eyebrow"><Sparkles size={14}/> YOUR AI-POWERED DEBUGGING ASSISTANT</div>
           <h1>Less debugging.<br/><span>More building.</span></h1>
           <p>Describe the problem, share your code, and let your AI agents find<br className="desktop-break"/> the bug, refine the fix, and document the solution.</p>
+          <div className="pdf-container">
+          <h2>Project Documentation</h2>
+
+          <a
+            href="/SP202-AI Debugger-ProjectPlan.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-link"
+          >
+            View Full Project Plan
+          </a>
+          <br></br>
+          <a
+            href="SP202-Blue-AI Debugger-Development Document.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-link"
+          >
+            View Full Development Document
+          </a>
+          <br></br>
+          <a
+            href="/SP202-Blue-AI Debugger-SDD.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-link"
+          >
+            View Full SDD
+          </a>
+          <br></br>
+          <a
+            href="/SP202-Blue-AI Debugger-SRS.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-link"
+          >
+            View Full SRS
+          </a>
+          <br></br>
+          <a
+            href="/SP-202-Blue-AI Debugger-STP-STR.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-link"
+          >
+            View Full STP/STR
+          </a>
+
+        </div>
+
+
         </section>
 
         <div className="workspace">
