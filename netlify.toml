@@ -1,0 +1,11 @@
+# The site is the Vite + React app in anteater.ai/ai-debugger-ui.
+[build]
+  base = "anteater.ai/ai-debugger-ui"
+  # npm ci reinstalls from package-lock.json: the committed node_modules folder
+  # was installed on Windows and its binaries (vite, esbuild, rollup) don't run on Linux.
+  command = "npm ci && npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Vite 6 needs Node 18+; pinned to the version the build was verified with.
+  NODE_VERSION = "24"
