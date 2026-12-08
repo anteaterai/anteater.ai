@@ -4,7 +4,9 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
-from typing import AsyncGenerator
+from typing import Any, AsyncGenerator
+
+from dotenv import load_dotenv
 
 from google.adk.agents import BaseAgent, LlmAgent, LoopAgent
 from google.adk.agents.invocation_context import InvocationContext
@@ -12,7 +14,7 @@ from google.adk.events import Event, EventActions
 from google.adk.runners import InMemoryRunner
 from google.genai import types
 
-MODEL = "gemini-2.0-flash"
+MODEL = "gemini-3.6-flash"
 MAX_ITERATIONS = 3
 LINT_TIMEOUT_SECONDS = 20
 MAX_SNIPPET_CHARS = 10_000  # SRS 2.0 / 4.2
@@ -47,6 +49,8 @@ def run_flake8(code: str) -> list[str]:
             text=True,
             timeout=LINT_TIMEOUT_SECONDS,
         )
+    if result.returncode not in (0, 1):
+        raise RuntimeError(f"flake8 failed: {result.stderr.strip() or result.stdout.strip()}")
     # each line looks like: /tmp/x/candidate.py:3:1: E302 expected 2 blank lines
     return [line.split("candidate.py:", 1)[-1] for line in result.stdout.splitlines()]
 
@@ -128,6 +132,49 @@ fixer_loop = LoopAgent(
 )
 
 
+async def run_fixer(code: str, analyst_report: str) -> dict[str, Any]:
+    """Run the fixer loop for a code snippet and return its final shared state."""
+    check_snippet(code)
+    load_dotenv(Path(__file__).with_name(".env"))
+
+    app_name = "sp202_fixer"
+    user_id = "sp202_user"
+    runner = InMemoryRunner(agent=fixer_loop, app_name=app_name)
+    session = await runner.session_service.create_session(
+        app_name=app_name,
+        user_id=user_id,
+        state={
+            "current_code": code,
+            "analyst_report": analyst_report,
+            "lint_report": "PASS",
+            "attempt": 0,
+        },
+    )
+
+    async for event in runner.run_async(
+        user_id=user_id,
+        session_id=session.id,
+        new_message=types.Content(
+            role="user",
+            parts=[types.Part(text="Fix the submitted code.")],
+        ),
+    ):
+        if event.content and event.content.parts and event.content.parts[0].text:
+            print(f"[{event.author}] {event.content.parts[0].text[:200]}")
+
+    final = await runner.session_service.get_session(
+        app_name=app_name,
+        user_id=user_id,
+        session_id=session.id,
+    )
+    return {
+        "code": final.state["current_code"],
+        "lint_passed": final.state.get("lint_passed", False),
+        "attempts": final.state.get("attempt", 0),
+        "lint_report": final.state.get("lint_report", ""),
+    }
+
+
 # demo that runs the whole fixer: makes a sample buggy function, sets up the shared state,
 # runs the loop, then prints the final code (and an error message if it never passed lint)
 async def main() -> None:
@@ -138,42 +185,16 @@ async def main() -> None:
         "        total += n\n"
         "    return total / len(nums)\n"
     )
-    check_snippet(buggy)
     analyst_report = "average() raises ZeroDivisionError on an empty list."
-
-    runner = InMemoryRunner(agent=fixer_loop, app_name="sp202_fixer")
-    session = await runner.session_service.create_session(
-        app_name="sp202_fixer",
-        user_id="danny",
-        state={
-            # every key referenced in the instruction template must exist up front.
-            "current_code": buggy,
-            "analyst_report": analyst_report,
-            "lint_report": "PASS",
-            "attempt": 0,
-        },
-    )
-
-    async for event in runner.run_async(
-        user_id="danny",
-        session_id=session.id,
-        new_message=types.Content(role="user", parts=[types.Part(text="Fix the code.")]),
-    ):
-        if event.content and event.content.parts and event.content.parts[0].text:
-            print(f"[{event.author}] {event.content.parts[0].text[:200]}")
-
-    final = await runner.session_service.get_session(
-        app_name="sp202_fixer", user_id="danny", session_id=session.id
-    )
-    print("\n--- FINAL CODE ---\n" + final.state["current_code"])
-    passed = final.state.get("lint_passed", False)
-    print("Lint passed:", passed, "| attempts:", final.state["attempt"])
+    result = await run_fixer(buggy, analyst_report)
+    print("\n--- FINAL CODE ---\n" + result["code"])
+    print("Lint passed:", result["lint_passed"], "| attempts:", result["attempts"])
 
     # SRS 3.8: tell the user when the max attempts ran out without a clean result.
-    if not passed:
+    if not result["lint_passed"]:
         print(
             f"\nCould not fully fix the code after {MAX_ITERATIONS} attempts. "
-            f"Remaining lint issues:\n{final.state['lint_report']}"
+            f"Remaining lint issues:\n{result['lint_report']}"
         )
     # only a validated fix should continue on to the Documenter (SRS 3.6).
 

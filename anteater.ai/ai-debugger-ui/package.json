@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "dev": "concurrently -n agents,server,client \"npm run agents\" \"npm run server\" \"npm run client\"",
+    "agents": "cd ../SP202-Agentic-Debugger && .venv\\Scripts\\python.exe -m uvicorn service:app --port 8000",
     "client": "vite --host 0.0.0.0",
     "server": "node --watch server/index.js",
     "build": "vite build",
