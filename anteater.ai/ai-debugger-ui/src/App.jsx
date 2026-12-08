@@ -82,7 +82,7 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <a className="brand" href="#"><span className="brand-icon"><Bug size={19}/></span> ANTEATER <span className="brand-dot">.AI</span></a>
-        <div className="topbar-right"><span className="status-dot"/> AI WORKFLOW <span className="topbar-divider"/> <span className="version">PROJECT DEMO</span></div>
+        <div className="topbar-right"><span className="status-dot"/> SP-202-BLUE-AI DEBUGGER <span className="topbar-divider"/> <span className="version">CS4850-02 FALL 2026</span></div>
       </header>
 
       <main className="main">
@@ -144,6 +144,15 @@ export default function App() {
           >
             View Full STP/STR
           </a>
+
+          <div className="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/q711WOFTbyY"
+              title="AI Debugger Project Demonstration"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
 
         </div>
 
