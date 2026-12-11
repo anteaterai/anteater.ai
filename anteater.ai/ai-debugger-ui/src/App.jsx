@@ -82,14 +82,81 @@ export default function App() {
     <div className="app-shell">
       <header className="topbar">
         <a className="brand" href="#"><span className="brand-icon"><Bug size={19}/></span> ANTEATER <span className="brand-dot">.AI</span></a>
-        <div className="topbar-right"><span className="status-dot"/> AI WORKFLOW <span className="topbar-divider"/> <span className="version">PROJECT DEMO</span></div>
+        <div className="topbar-right"><span className="status-dot"/> SP-202-BLUE-AI DEBUGGER <span className="topbar-divider"/> <span className="version">CS4850-02 FALL 2026</span></div>
       </header>
 
       <main className="main">
         <section className="hero">
+          <div className="team-image-container">
+            <img
+              src="/team-photo.webp"
+              alt="AI Debugger Project Team"
+              className="team-image"
+            />
+          </div>
           <div className="eyebrow"><Sparkles size={14}/> YOUR AI-POWERED DEBUGGING ASSISTANT</div>
           <h1>Less debugging.<br/><span>More building.</span></h1>
           <p>Describe the problem, share your code, and let your AI agents find<br className="desktop-break"/> the bug, refine the fix, and document the solution.</p>
+          <div className="pdf-container">
+          <h2>Project Documentation</h2>
+
+          <a
+            href="/SP202-AI Debugger-ProjectPlan.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-link"
+          >
+            View Full Project Plan
+          </a>
+          <br></br>
+          <a
+            href="SP202-Blue-AI Debugger-Development Document.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-link"
+          >
+            View Full Development Document
+          </a>
+          <br></br>
+          <a
+            href="/SP202-Blue-AI Debugger-SDD.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-link"
+          >
+            View Full SDD
+          </a>
+          <br></br>
+          <a
+            href="/SP202-Blue-AI Debugger-SRS.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-link"
+          >
+            View Full SRS
+          </a>
+          <br></br>
+          <a
+            href="/SP-202-Blue-AI Debugger-STP-STR.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-link"
+          >
+            View Full STP/STR
+          </a>
+
+          <div className="video-wrapper">
+            <iframe
+              src="https://www.youtube.com/embed/q711WOFTbyY"
+              title="AI Debugger Project Demonstration"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+
+        </div>
+
+
         </section>
 
         <div className="workspace">

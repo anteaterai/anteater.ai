@@ -1,3 +1,9 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 import "dotenv/config";
 import express from "express";
 import cors from "cors";
@@ -30,4 +36,13 @@ app.post("/api/debug", async (req, res) => {
 app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
 
 const port = process.env.PORT || 3001;
+// Serve the compiled React frontend
+const frontendPath = path.join(__dirname, "../dist");
+
+app.use(express.static(frontendPath));
+
+// Handle frontend routes
+app.get("*", (req, res) => {
+  res.sendFile(path.join(frontendPath, "index.html"));
+});
 app.listen(port, () => console.log(`API server listening on http://localhost:${port}`));

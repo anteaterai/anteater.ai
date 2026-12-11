@@ -1,15 +1,26 @@
 import subprocess
 import json
+import sys
 
 
 def run_linter(file_name):
     result = subprocess.run(
-        ["pylint", file_name, "--output-format=json"],
+        [sys.executable, "-m", "pylint", file_name, "--output-format=json"],
         capture_output=True,
         text=True
     )
 
-    errors = json.loads(result.stdout)
+    if not result.stdout.strip():
+        message = result.stderr.strip() or f"Pylint exited with status {result.returncode}."
+        raise RuntimeError(f"Unable to lint {file_name}: {message}")
+
+    try:
+        errors = json.loads(result.stdout)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError(
+            f"Pylint returned invalid JSON while linting {file_name}: "
+            f"{result.stderr.strip() or result.stdout.strip()}"
+        ) from exc
 
     linter_result = {
     "file": file_name,
