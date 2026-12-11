@@ -144,6 +144,15 @@ export default function App() {
           >
             View Full STP/STR
           </a>
+          <br></br>
+          <a
+            href="/SP-202-Blue-AI Debugger-FinalReport.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pdf-link"
+          >
+            View Full Final Report
+          </a>
 
           <div className="video-wrapper">
             <iframe
