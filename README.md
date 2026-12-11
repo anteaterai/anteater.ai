@@ -112,8 +112,8 @@ Install the following before running the application locally:
 ### 1. Clone the repository
 
 ``` bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd <YOUR_PROJECT_DIRECTORY>
+git clone https://github.com/anteaterai/anteater.ai.git
+cd anteater.ai
 ```
 
 Replace the placeholders with the repository URL and directory name.
